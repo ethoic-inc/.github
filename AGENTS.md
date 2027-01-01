@@ -7,3 +7,7 @@
 
 ## Release (autonomous release rule)
 Merging to main deploys: yes. GitHub shows `profile/README.md` on github.com/ethoic-inc as soon as it reaches `main`; other files publish nothing.
+- **Before:** record `git rev-parse origin/main`.
+- **Deploy:** merge the PR to `main`.
+- **Health check:** `curl -fsS -m 10 https://github.com/ethoic-inc | grep -F 'Useful intelligence. Human control.' >/dev/null` exits 0.
+- **Rollback:** open and merge a revert PR on `main`.
